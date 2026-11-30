@@ -38,8 +38,13 @@ final class ProjectsControllerSeoTest extends WebTestCase
             $crawler->filter('link[rel="canonical"]')->attr('href'),
         );
         self::assertSame(
-            'http://localhost/images/sylvain-pillet.jpg',
+            'http://localhost/images/share.jpg',
             $crawler->filter('meta[property="og:image"]')->attr('content'),
+        );
+        // bannière paysage : grande carte sur les réseaux
+        self::assertSame(
+            'summary_large_image',
+            $crawler->filter('meta[name="twitter:card"]')->attr('content'),
         );
         self::assertSame(
             '/favicon.ico',
