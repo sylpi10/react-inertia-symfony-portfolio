@@ -33,6 +33,11 @@ export default function Footer() {
                                 Prix d’un site vitrine
                             </Link>
                         </p>
+                        <p className="footer-role">
+                            <Link href="/creation-site-web/questions-frequentes">
+                                Questions fréquentes
+                            </Link>
+                        </p>
                         <a href={`mailto:${publicEmail}`}>{publicEmail}</a>
                     </div>
                 </div>

@@ -79,6 +79,19 @@ final class PageSeo
     }
 
     /**
+     * FAQ : les questions des visiteurs qui cherchent un site ou dont le projet est bloqué.
+     *
+     * @return array{title: string, description: string}
+     */
+    public function faq(): array
+    {
+        return [
+            'title' => 'FAQ création et reprise de site web | Sylvain Pillet',
+            'description' => 'Besoin de quelqu’un pour créer votre site, ou projet commencé avec une IA qui bloque ? Réponses sur la reprise, les prix, les délais et la maintenance.',
+        ];
+    }
+
+    /**
      * @return array<string, mixed>
      */
     public function project(Project $project, Audience $audience): array

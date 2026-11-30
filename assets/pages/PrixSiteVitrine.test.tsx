@@ -27,4 +27,21 @@ describe("PrixSiteVitrine", () => {
         expect(screen.getByText("à partir de 1 200 €")).toBeTruthy();
         expect(screen.getByText("à partir de 2 200 €")).toBeTruthy();
     });
+
+    it("renvoie vers la page FAQ et son thème « projet bloqué »", () => {
+        render(<PrixSiteVitrine year={2026} />);
+
+        expect(
+            screen
+                .getByRole("link", { name: "Toutes les questions fréquentes" })
+                .getAttribute("href"),
+        ).toBe("/creation-site-web/questions-frequentes");
+        expect(
+            screen
+                .getByRole("link", {
+                    name: "les réponses quand votre projet est bloqué",
+                })
+                .getAttribute("href"),
+        ).toBe("/creation-site-web/questions-frequentes#projet-bloque");
+    });
 });

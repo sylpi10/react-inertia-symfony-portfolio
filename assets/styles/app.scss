@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "ui/variables" as *;
 @use "ui/button";
 @use "ui/error";
@@ -195,4 +196,30 @@ img {
 [tabindex="-1"]:focus {
     outline: none;
     box-shadow: none;
+}
+
+.qa-wrapper {
+    border: 1px solid var(--blob);
+    margin: 12px 0;
+    padding: 20px 40px;
+    border-radius: 11% 6% 2% 13% / 4% 15% 14% 6%;
+    background-color: var(--surface);
+    box-shadow: rgba(128, 128, 128, 0.05) 0px 25px 20px -20px;
+    @media screen and (max-width: 700px) {
+        padding: 16px 20px;
+    }
+}
+
+// bords irréguliers : chaque bloc d'une page a une forme un peu différente
+// (le 1er garde celle du dessus), en boucle tous les 5 blocs
+$qa-shapes: (
+    "6% 12% 9% 3% / 12% 5% 7% 15%",
+    "13% 3% 11% 7% / 7% 13% 4% 11%",
+    "3% 10% 6% 12% / 14% 6% 12% 4%",
+    "9% 4% 13% 5% / 5% 11% 8% 13%"
+);
+@for $i from 1 through list.length($qa-shapes) {
+    .qa-wrapper:nth-of-type(5n + #{$i + 1}) {
+        border-radius: #{list.nth($qa-shapes, $i)};
+    }
 }

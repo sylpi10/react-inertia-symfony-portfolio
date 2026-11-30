@@ -39,7 +39,7 @@ export default function LocalToulouse({
                     Nous pouvons nous rencontrer sur place ou échanger en visio.
                 </p>
 
-                <section>
+                <section className="qa-wrapper">
                     <h2>Un site sur mesure, référencé dès la mise en ligne</h2>
                     <ul className="local-cards">
                         <li className="local-card">
@@ -98,7 +98,7 @@ export default function LocalToulouse({
                     </ul>
                 </section>
 
-                <section>
+                <section className="qa-wrapper">
                     <h2>Création de site web sur mesure à Toulouse</h2>
                     <p>
                         Un site vitrine 100 % sur mesure, rapide et bien
@@ -112,7 +112,7 @@ export default function LocalToulouse({
                     </p>
                 </section>
 
-                <section>
+                <section className="qa-wrapper">
                     <h2>Référencement naturel (SEO) à Toulouse</h2>
                     <p>
                         Le référencement ne s’ajoute pas après coup : il se
@@ -125,7 +125,7 @@ export default function LocalToulouse({
                     </p>
                 </section>
 
-                <section>
+                <section className="qa-wrapper">
                     <h2>Refonte et application web sur mesure</h2>
                     <p>
                         Un site lent, daté ou difficile à faire évoluer ? Je le
@@ -137,7 +137,7 @@ export default function LocalToulouse({
                     </p>
                 </section>
 
-                <section>
+                <section className="qa-wrapper">
                     <h2>Pour qui ?</h2>
                     <p>
                         Artisans, commerçants, professions libérales,
@@ -149,7 +149,7 @@ export default function LocalToulouse({
                 </section>
 
                 {localProjects.length > 0 && (
-                    <section>
+                    <section className="qa-wrapper">
                         <h2>Réalisations à Toulouse</h2>
                         <ul className="local-cards">
                             {localProjects.map((project, index) => (

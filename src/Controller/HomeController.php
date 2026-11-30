@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Enum\Audience;
+use App\Service\FaqContent;
 use App\Service\PagePresenter;
 use App\Service\PageSeo;
 use Nytodev\InertiaBundle\Service\Inertia;
@@ -59,6 +60,18 @@ class HomeController extends AbstractController
             'audience' => Audience::Client->value,
             'year' => $year,
             'seo' => $this->seo->pricing($year),
+        ]);
+    }
+
+    // FAQ : questions posées comme les recherches des visiteurs (src/Service/FaqContent.php),
+    // affichées par assets/pages/Faq.tsx et reprises en FAQPage dans base.html.twig
+    #[Route('/creation-site-web/questions-frequentes', name: 'faq', methods: ['GET'])]
+    public function getFaqPage(FaqContent $faq): Response
+    {
+        return $this->inertia->render('Faq', [
+            'audience' => Audience::Client->value,
+            'faq' => $faq->sections(),
+            'seo' => $this->seo->faq(),
         ]);
     }
 

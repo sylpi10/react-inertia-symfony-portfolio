@@ -16,6 +16,8 @@
 
     section {
         margin-bottom: 32px;
+        // cible d'une ancre (thèmes de la FAQ) : pas cachée sous l'en-tête fixe
+        scroll-margin-top: 90px;
     }
 
     h2 {

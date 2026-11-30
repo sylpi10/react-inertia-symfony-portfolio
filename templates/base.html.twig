@@ -86,6 +86,21 @@
             }|json_encode(constant('JSON_UNESCAPED_UNICODE'))|raw }}
         </script>
 
+        {# page FAQ : questions et réponses (FaqContent) en données structurées #}
+        {% if page.props.faq is defined %}
+        <script type="application/ld+json">
+            {{ {
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                'mainEntity': page.props.faq|map(section => section.questions)|reduce((all, questions) => all|merge(questions), [])|map(item => {
+                    '@type': 'Question',
+                    'name': item.question,
+                    'acceptedAnswer': {'@type': 'Answer', 'text': item.answer},
+                }),
+            }|json_encode(constant('JSON_UNESCAPED_UNICODE'))|raw }}
+        </script>
+        {% endif %}
+
         {# polices au-dessus de la ligne de flottaison : chargées tôt pour limiter le décalage (CLS) #}
         <link rel="preload" href="{{ asset('assets/static/fonts/effortless.woff2', 'vite') }}" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="{{ asset('assets/static/fonts/Montserrat-Regular.woff2', 'vite') }}" as="font" type="font/woff2" crossorigin>

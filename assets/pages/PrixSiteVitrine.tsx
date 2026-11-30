@@ -4,6 +4,7 @@ import Contact from "../components/sections/contact/Contact";
 import { plans } from "../lib/pricing";
 
 const CLIENT_PATH = "/creation-site-web";
+const FAQ_PATH = `${CLIENT_PATH}/questions-frequentes`;
 
 // page « prix d'un site vitrine » : contenu statique, mêmes tarifs que la
 // section Tarifs (lib/pricing.ts) ; mise en page de la page locale (_local.scss)
@@ -23,7 +24,7 @@ export default function PrixSiteVitrine({ year }: { year: number }) {
                     et sans engagement.
                 </p>
 
-                <section>
+                <section className="qa-wrapper">
                     <h2>Mes tarifs</h2>
                     <ul className="local-cards">
                         {plans.map((plan, index) => (
@@ -54,7 +55,7 @@ export default function PrixSiteVitrine({ year }: { year: number }) {
                     </p>
                 </section>
 
-                <section>
+                <section className="qa-wrapper">
                     <h2>Ce qui fait varier le prix</h2>
                     <ul className="local-list">
                         <li>
@@ -87,7 +88,7 @@ export default function PrixSiteVitrine({ year }: { year: number }) {
                     </ul>
                 </section>
 
-                <section>
+                <section className="qa-wrapper">
                     <h2>Ce qui est compris</h2>
                     <p>
                         Un site 100 % sur mesure, rapide et adapté au mobile,
@@ -99,7 +100,7 @@ export default function PrixSiteVitrine({ year }: { year: number }) {
                     </p>
                 </section>
 
-                <section>
+                <section className="qa-wrapper">
                     <h2>Les frais après la mise en ligne</h2>
                     <p>
                         Un site a quelques frais réguliers : le nom de domaine
@@ -111,7 +112,7 @@ export default function PrixSiteVitrine({ year }: { year: number }) {
                     </p>
                 </section>
 
-                <section>
+                <section className="qa-wrapper">
                     <h2>
                         Pourquoi pas un constructeur de site ou une agence ?
                     </h2>
@@ -126,7 +127,7 @@ export default function PrixSiteVitrine({ year }: { year: number }) {
                     </p>
                 </section>
 
-                <section className="local-faq">
+                <section className="qa-wrapper local-faq">
                     <h2>Questions fréquentes</h2>
                     <h3>Le devis est-il payant ?</h3>
                     <p>
@@ -144,12 +145,17 @@ export default function PrixSiteVitrine({ year }: { year: number }) {
                     </h3>
                     <p>
                         Je peux le reprendre ou le refaire selon son état. La
-                        refonte est sur devis : le détail des prestations est
-                        sur la page{" "}
-                        <Link href={`${CLIENT_PATH}#services`}>
-                            création de site web
+                        refonte est sur devis. Projet commencé avec une IA,
+                        développeur qui ne répond plus, site lent :{" "}
+                        <Link href={`${FAQ_PATH}#projet-bloque`}>
+                            les réponses quand votre projet est bloqué
                         </Link>
                         .
+                    </p>
+                    <p>
+                        <Link href={FAQ_PATH}>
+                            Toutes les questions fréquentes
+                        </Link>
                     </p>
                 </section>
 
