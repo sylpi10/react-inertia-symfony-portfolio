@@ -37,14 +37,27 @@
             width: 74%;
             margin: auto;
             background-color: var(--surface);
-            border-radius: 12px;
+            border-radius: 4% 6% 12% 7% / 5% 8% 6% 4%;
             padding: 80px;
+            position: relative;
+            &::after {
+                content: "";
+                border: 1px solid var(--blob);
+                opacity: 1;
+                border-radius: 4% 6% 12% 7% / 5% 8% 6% 4%;
+                width: 98%;
+                height: 94%;
+                margin: auto;
+                display: block;
+                position: absolute;
+                top: 18px;
+                left: 10px;
+                bottom: 16px;
+                transform: rotate(0.8deg);
+            }
             @media screen and (max-width: 768px) {
                 padding: 20px;
-                width: 84%;
-            }
-            @media screen and (max-width: 500px) {
-                width: 92%;
+                width: 94%;
             }
             display: flex;
             flex-direction: column;
