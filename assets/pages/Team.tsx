@@ -69,8 +69,8 @@ export default function Team({ projects, experiences, reviews }: TeamProps) {
                                 ) : (
                                     "Labelmaker"
                                 )}
-                                , l’outil de personnalisation d’étiquettes de la
-                                boutique, en Symfony et React.
+                                , un outil de personnalisation avancée, en
+                                Symfony et React.
                             </p>
                             <p>
                                 J'accompagne également depuis 2020 des

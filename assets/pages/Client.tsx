@@ -55,7 +55,7 @@ export default function Client({ projects, offers, reviews }: ClientProps) {
                                 des petites entreprises : <br />
                                 {guideDetailsUrl ? (
                                     <Link rel="noopener" href={guideDetailsUrl}>
-                                        Guide de haute montagne
+                                        Guide de montagne
                                     </Link>
                                 ) : (
                                     "Guide de haute montagne"

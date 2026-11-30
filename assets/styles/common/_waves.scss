@@ -1,0 +1,134 @@
+@use "sass:list";
+@use "sass:map";
+
+// Séparations irrégulières entre les sections des pages (main > section).
+// Chaque section dessine une vague à sa couleur au-dessus d'elle, qui mord sur
+// le bas de la section précédente : une seule vague par frontière, et le bas
+// d'une section est la vague de la suivante. Entre deux sections de même couleur,
+// la vague serait invisible : seule cette frontière reçoit une ombre.
+
+$wave-height: 28px;
+
+// couleur de fond de chaque section (celle de son conteneur), --bg par défaut ;
+// home (hero) n'a pas de vague mais compte pour comparer avec la section suivante
+$section-backgrounds: (
+    home: --bg-alt,
+    projects: --bg-alt,
+    avis: --surface,
+    tarifs: --bg-alt,
+    contact: --bg-alt,
+);
+
+// formes des vagues (remplies sous la courbe), en boucle d'une section à l'autre
+$wave-paths: (
+    "M0 22 C150 8 300 30 480 18 S820 4 960 16 S1140 30 1200 12 L1200 41 L0 41 Z",
+    "M0 14 C200 28 380 6 600 18 S960 30 1200 20 L1200 41 L0 41 Z",
+    "M0 26 C120 14 260 10 420 20 S760 32 900 18 S1100 6 1200 16 L1200 41 L0 41 Z",
+    "M0 10 C180 20 340 30 540 22 S880 6 1040 14 S1160 26 1200 22 L1200 41 L0 41 Z"
+);
+
+@function wave-mask($path) {
+    @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='#{$path}'/%3E%3C/svg%3E");
+}
+
+@each $id, $background in $section-backgrounds {
+    main > section##{$id} {
+        --section-bg: var(#{$background});
+    }
+}
+
+// la première section (hero) n'a rien au-dessus d'elle
+main > section:not(:first-child) {
+    background-color: var(--section-bg, var(--bg));
+
+    &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 99%;
+        width: 100%;
+        height: $wave-height;
+        background-color: var(--section-bg, var(--bg));
+        mask-size: 100% 100%;
+        mask-repeat: no-repeat;
+        mask-image: wave-mask(list.nth($wave-paths, 1));
+        pointer-events: none;
+    }
+}
+
+@for $i from 2 through list.length($wave-paths) {
+    main
+        > section:not(:first-child):nth-of-type(
+            #{list.length($wave-paths)}n + #{$i}
+        )::before {
+        mask-image: wave-mask(list.nth($wave-paths, $i));
+    }
+}
+
+// pas de vague sous le hero : son image en forme de vague déborde déjà sur la section suivante
+main > section#home + section::before {
+    content: none;
+}
+
+// Ombre entre deux sections voisines de même couleur : on compare la couleur du
+// bas de la section du dessus avec celle de la section du dessous. Le bas d'une
+// section n'a pas toujours sa couleur de fond : celui d'« À propos » est son
+// bloc de texte (.text-container) en --bg-alt.
+$default-background: --bg;
+$section-bottom-backgrounds: map.merge(
+    $section-backgrounds,
+    (
+        a-propos: --bg-alt,
+    )
+);
+// couleurs différentes en thème sombre mais identiques en thème clair (blanc)
+$light-same-backgrounds: ((--bg, --surface), (--surface, --bg));
+
+// sélecteur des sections d'une couleur ($colors : couleur par id, --bg sinon),
+// null si aucune section n'a cette couleur
+@function sections-of($color, $colors) {
+    $same: ();
+    $other: ();
+    @each $id, $background in $colors {
+        @if $background == $color {
+            $same: list.append($same, "##{$id}", comma);
+        } @else {
+            $other: list.append($other, "##{$id}", comma);
+        }
+    }
+    @if $color == $default-background {
+        @return "section:not(#{$other})";
+    }
+    @if list.length($same) == 0 {
+        @return null;
+    }
+    @return "section:is(#{$same})";
+}
+
+@mixin same-background-shadow($upper-color, $lower-color) {
+    $upper: sections-of($upper-color, $section-bottom-backgrounds);
+    $lower: sections-of($lower-color, $section-backgrounds);
+    @if $upper and $lower {
+        main > #{$upper} + #{$lower} {
+            // suit la forme de la section, vague comprise ; vers le haut seulement
+            // (le bas est recouvert par la section suivante)
+            filter: drop-shadow(0 -4px 6px rgba(128, 128, 128, 0.09));
+        }
+    }
+}
+
+$all-backgrounds: ($default-background);
+@each $id, $background in $section-bottom-backgrounds {
+    @if not list.index($all-backgrounds, $background) {
+        $all-backgrounds: list.append($all-backgrounds, $background);
+    }
+}
+@each $background in $all-backgrounds {
+    @include same-background-shadow($background, $background);
+}
+
+:root:not([data-theme="dark"]) {
+    @each $pair in $light-same-backgrounds {
+        @include same-background-shadow(list.nth($pair, 1), list.nth($pair, 2));
+    }
+}

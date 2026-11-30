@@ -40,7 +40,7 @@
             border-radius: 4% 6% 12% 7% / 5% 8% 6% 4%;
             padding: 80px;
             position: relative;
-            &::after {
+            &::before {
                 content: "";
                 border: 1px solid var(--blob);
                 opacity: 1;
@@ -54,6 +54,7 @@
                 left: 10px;
                 bottom: 16px;
                 transform: rotate(0.8deg);
+                pointer-events: none;
             }
             @media screen and (max-width: 768px) {
                 padding: 20px;

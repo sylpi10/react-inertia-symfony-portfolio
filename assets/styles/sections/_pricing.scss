@@ -8,12 +8,12 @@
     .content {
         max-width: 1300px;
         margin: auto;
+        padding-bottom: 40px;
     }
 }
 
 .section-container.pricing-container {
     background-color: var(--bg-alt);
-
     .pricing-intro {
         max-width: 640px;
         margin: 0 auto 40px;

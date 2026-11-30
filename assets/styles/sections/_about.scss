@@ -1,7 +1,8 @@
 @use "../ui/variables" as *;
 
 #a-propos {
-    overflow: hidden;
+    // clip horizontal seulement : hidden couperait la vague posée au-dessus (common/_waves.scss)
+    overflow-x: clip;
     .section-container {
         .content {
             padding-top: var(--section-top);
@@ -266,7 +267,7 @@
         background: var(--blob);
         border-radius: 60% 40% 50% 70%/60% 30% 70% 40%;
         right: -27px;
-        top: -3%;
+        top: 2%;
         z-index: -1;
         transform: rotate(40deg);
         @media screen and (max-width: 768px) {
