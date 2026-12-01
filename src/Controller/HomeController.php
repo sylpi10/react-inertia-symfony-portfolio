@@ -63,6 +63,17 @@ class HomeController extends AbstractController
         ]);
     }
 
+    // page « développeur en marque blanche » pour les agences : contenu statique dans
+    // assets/pages/MarqueBlanche.tsx ; mode équipe (agences = public de l'accueil)
+    #[Route('/developpeur-marque-blanche', name: 'white_label', methods: ['GET'])]
+    public function getWhiteLabelPage(): Response
+    {
+        return $this->inertia->render('MarqueBlanche', [
+            'audience' => Audience::Team->value,
+            'seo' => $this->seo->whiteLabel(),
+        ]);
+    }
+
     // FAQ : questions posées comme les recherches des visiteurs (src/Service/FaqContent.php),
     // affichées par assets/pages/Faq.tsx et reprises en FAQPage dans base.html.twig
     #[Route('/creation-site-web/questions-frequentes', name: 'faq', methods: ['GET'])]

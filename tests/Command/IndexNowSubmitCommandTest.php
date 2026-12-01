@@ -41,6 +41,7 @@ final class IndexNowSubmitCommandTest extends KernelTestCase
             'http://localhost/developpeur-web-toulouse',
             'http://localhost/creation-site-web/prix-site-vitrine',
             'http://localhost/creation-site-web/questions-frequentes',
+            'http://localhost/developpeur-marque-blanche',
         ], json_decode($response->getRequestOptions()['body'], true)['urlList']);
     }
 }

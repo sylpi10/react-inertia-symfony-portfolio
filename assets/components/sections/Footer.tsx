@@ -34,6 +34,11 @@ export default function Footer() {
                             </Link>
                         </p>
                         <p className="footer-role">
+                            <Link href="/developpeur-marque-blanche">
+                                Développeur en marque blanche
+                            </Link>
+                        </p>
+                        <p className="footer-role">
                             <Link href="/creation-site-web/questions-frequentes">
                                 Questions fréquentes
                             </Link>

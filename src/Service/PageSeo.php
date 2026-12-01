@@ -79,6 +79,19 @@ final class PageSeo
     }
 
     /**
+     * Page « développeur en marque blanche » : les agences qui sous-traitent leurs développements.
+     *
+     * @return array{title: string, description: string}
+     */
+    public function whiteLabel(): array
+    {
+        return [
+            'title' => 'Développeur en marque blanche pour agences | Sylvain Pillet',
+            'description' => 'Développeur freelance React, Next.js et Symfony en marque blanche pour agences web : sous-traitance discrète, à votre nom, à Toulouse ou en remote.',
+        ];
+    }
+
+    /**
      * FAQ : les questions des visiteurs qui cherchent un site ou dont le projet est bloqué.
      *
      * @return array{title: string, description: string}

@@ -27,7 +27,7 @@ final class IndexNowSubmitCommand
         // mêmes pages que le sitemap (templates/seo/sitemap.xml.twig)
         $urls = array_map(
             fn (string $route): string => $this->urlGenerator->generate($route, [], UrlGeneratorInterface::ABSOLUTE_URL),
-            ['home', 'client', 'local', 'pricing', 'faq'],
+            ['home', 'client', 'local', 'pricing', 'faq', 'white_label'],
         );
         foreach ($this->projects->findAll() as $project) {
             $urls[] = $this->urlGenerator->generate('projects_details', ['slug' => $project->getSlug()], UrlGeneratorInterface::ABSOLUTE_URL);

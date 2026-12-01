@@ -126,6 +126,22 @@ export default function LegalNotice() {
                     consentement.
                 </p>
             </section>
+            {/* lien de retour demandé par l'annuaire en échange de l'inscription :
+                une seule page, discrète, pas dans le footer (lien sur tout le site) */}
+            <section>
+                <h2>Annuaires</h2>
+                <p>
+                    Ce site est référencé sur{" "}
+                    <a
+                        href="https://www.jesuisnumerique.fr"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        Je suis numérique
+                    </a>
+                    , annuaire des experts du digital.
+                </p>
+            </section>
         </div>
     );
 }
