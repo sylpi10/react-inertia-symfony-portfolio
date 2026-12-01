@@ -44,6 +44,11 @@ RewriteRule ^ index.php [QSA,L]
 </IfModule>
 
 <IfModule mod_headers.c>
+    # CV en PDF : téléchargeable mais hors index (sans titre ni lien, et son nom
+    # hashé par Vite change à chaque nouvelle version : l'ancienne URL finirait en 404)
+    <FilesMatch "\.pdf$">
+        Header set X-Robots-Tag "noindex, nofollow"
+    </FilesMatch>
     # Le nom change à chaque modification du contenu : cache immuable
     <FilesMatch "\.(js|css|woff2)$">
         Header set Cache-Control "public, max-age=31536000, immutable"

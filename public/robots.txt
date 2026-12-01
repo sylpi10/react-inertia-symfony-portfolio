@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# back-office : rien à indexer (pages en noindex, sans lang ni contenu public)
+Disallow: /admin
 
 Sitemap: https://sylvainpillet.com/sitemap.xml
