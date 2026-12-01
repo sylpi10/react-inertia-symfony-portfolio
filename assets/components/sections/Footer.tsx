@@ -1,6 +1,6 @@
 import { Link, usePage } from "@inertiajs/react";
 import logo from "../../static/images/logo.webp";
-import cv from "../../static/documents/CV_Sylvain_Pillet_fullstack_2026.pdf";
+import cv from "../../static/documents/CV_Sylvain_Pillet_dev_2026.pdf";
 import CvIcon from "../ui/CvIcon";
 
 export default function Footer() {
@@ -93,7 +93,8 @@ export default function Footer() {
                     <a
                         href={cv}
                         className="cv"
-                        download
+                        // nom du fichier enregistré, sans le hash ajouté par Vite
+                        download="CV_Sylvain_Pillet_developpeur_web.pdf"
                         aria-label="Télécharger mon CV (PDF)"
                     >
                         <CvIcon />
