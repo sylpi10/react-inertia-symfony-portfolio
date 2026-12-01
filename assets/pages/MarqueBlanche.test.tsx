@@ -13,11 +13,11 @@ import MarqueBlanche from "./MarqueBlanche";
 afterEach(cleanup);
 
 describe("MarqueBlanche", () => {
-    it("vise la requête « développeur en marque blanche » dans le h1", () => {
+    it("vise les requêtes « marque blanche » et « sous-traitance » dans le h1", () => {
         render(<MarqueBlanche />);
 
         expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
-            "Développeur en marque blanche pour agences web",
+            "Développeur en marque blanche et sous-traitance pour agences web",
         );
     });
 
@@ -34,5 +34,35 @@ describe("MarqueBlanche", () => {
                 .getByRole("link", { name: "Labelmaker" })
                 .getAttribute("href"),
         ).toBe("/projets/labelmaker");
+    });
+
+    it("cite Directicimes, Ava et Utopix en références", () => {
+        render(<MarqueBlanche />);
+
+        for (const [name, slug] of [
+            ["Directicimes", "directicimes"],
+            ["Ava", "ava"],
+            ["Utopix", "utopix"],
+        ]) {
+            expect(
+                screen.getByRole("link", { name }).getAttribute("href"),
+            ).toBe(`/projets/${slug}`);
+        }
+    });
+
+    it("renvoie vers les avis du site et le profil Malt", () => {
+        render(<MarqueBlanche />);
+
+        expect(
+            screen
+                .getByRole("link", { name: "mon profil Malt" })
+                .getAttribute("href"),
+        ).toBe("https://www.malt.fr/profile/sylvainpillet1");
+        // avis publiés sur le site : section Avis de l'accueil
+        expect(
+            screen
+                .getByRole("link", { name: "leurs avis" })
+                .getAttribute("href"),
+        ).toBe("/#avis");
     });
 });

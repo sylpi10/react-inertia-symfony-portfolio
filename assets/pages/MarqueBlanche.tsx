@@ -3,7 +3,9 @@ import Footer from "../components/sections/Footer";
 import Contact from "../components/sections/contact/Contact";
 import { projectPath } from "../lib/paths";
 
-// ce que l'agence peut confier, dans l'ordre d'affichage
+const CLIENT_PATH = "/creation-site-web";
+const FAQ_PATH = `${CLIENT_PATH}/questions-frequentes`;
+
 const services = [
     {
         title: "Intégration et front-end",
@@ -32,7 +34,6 @@ export default function MarqueBlanche() {
                 <h1 className="section-title">
                     Développeur en marque blanche pour agences web
                 </h1>
-                {/* la promesse d'abord : renfort technique, discret, au nom de l'agence */}
                 <p className="local-intro">
                     Votre agence a plus de projets que de développeurs, ou
                     besoin d’une compétence React ou Symfony ponctuelle ? Je
@@ -162,6 +163,12 @@ export default function MarqueBlanche() {
                         Oui. Je prends le temps de lire le code et vos
                         conventions avant de toucher à quoi que ce soit, puis je
                         m’aligne sur ce qui existe.
+                    </p>
+
+                    <p>
+                        <Link href={FAQ_PATH}>
+                            Toutes les questions fréquentes
+                        </Link>
                     </p>
                 </section>
 
