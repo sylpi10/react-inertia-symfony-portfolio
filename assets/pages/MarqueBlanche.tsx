@@ -23,6 +23,10 @@ const services = [
         title: "Performance et SEO technique",
         text: "Core Web Vitals, PageSpeed au-dessus de 95, balises, données structurées : des sites livrés prêts à être référencés.",
     },
+    {
+        title: "E-commerce Magento et Sylius",
+        text: "Cinq ans sur une boutique Magento à fort trafic : modules, thèmes, catalogue et tunnel de commande. Boutiques Sylius sur la base Symfony.",
+    },
 ];
 
 // page de référencement « développeur en marque blanche » pour les agences web :
@@ -32,7 +36,8 @@ export default function MarqueBlanche() {
         <>
             <div className="section-container local-container">
                 <h1 className="section-title">
-                    Développeur en marque blanche pour agences web
+                    Développeur en marque blanche et sous-traitance pour agences
+                    web
                 </h1>
                 <p className="local-intro">
                     Votre agence a plus de projets que de développeurs, ou
@@ -102,6 +107,51 @@ export default function MarqueBlanche() {
                 </section>
 
                 <section className="qa-wrapper">
+                    <h2>Les missions que j’accepte</h2>
+                    <ul className="local-list">
+                        <li>
+                            <strong>Mission ponctuelle ou récurrente</strong> :
+                            un projet précis, ou un renfort régulier sur vos
+                            projets au fil de l’année.
+                        </li>
+                        <li>
+                            <strong>Au forfait ou en régie</strong> : un prix
+                            fixe pour un périmètre défini, ou une facturation à
+                            la journée quand le besoin évolue.
+                        </li>
+                        <li>
+                            <strong>Renfort sur un pic de charge</strong> :
+                            plusieurs projets à livrer en même temps, une équipe
+                            en sous-effectif.
+                        </li>
+                        <li>
+                            <strong>Reprise de projet</strong> : un site ou une
+                            application commencé par un autre prestataire, à
+                            terminer ou à maintenir.
+                        </li>
+                    </ul>
+                    <p>
+                        <strong>Disponibilité :</strong> Capacité d'intervention
+                        jusqu'à 5 jours par semaine selon les disponibilités et
+                        la durée de la mission.
+                    </p>
+                </section>
+
+                <section className="qa-wrapper">
+                    <h2>Autonomie, communication et délais</h2>
+                    <p>
+                        Vous avez un seul interlocuteur, du devis à la
+                        livraison, et un point d’avancement régulier au rythme
+                        qui vous convient. Avant de démarrer, nous validons
+                        ensemble un devis et un délai : vous savez ce qui sera
+                        livré, et quand. Pendant le développement, vous suivez
+                        le travail sur des versions de test en ligne, à une
+                        adresse provisoire que vous pouvez montrer à votre
+                        client.
+                    </p>
+                </section>
+
+                <section className="qa-wrapper">
                     <h2>Pourquoi sous-traiter à un développeur freelance ?</h2>
                     <p>
                         Recruter pour un pic d’activité ou une compétence
@@ -126,10 +176,10 @@ export default function MarqueBlanche() {
                 </section>
 
                 <section className="qa-wrapper">
-                    <h2>Une expérience en équipe</h2>
+                    <h2>Références</h2>
                     <p>
                         Pendant cinq ans, j’ai développé en équipe la boutique
-                        en ligne{" "}
+                        en ligne Magento{" "}
                         <Link href={projectPath("ludilabel", "team")}>
                             Ludilabel
                         </Link>{" "}
@@ -141,6 +191,42 @@ export default function MarqueBlanche() {
                         travail avec les équipes produit et marketing. Je sais
                         m’intégrer à un projet existant et à une équipe en
                         place.
+                    </p>
+                    <p>Des projets proches de ce que confient les agences :</p>
+                    <ul className="local-list">
+                        <li>
+                            <Link href={projectPath("directicimes", "team")}>
+                                Directicimes
+                            </Link>{" "}
+                            : site Symfony pour un guide de haute montagne,
+                            référencement soigné page par page.
+                        </li>
+                        <li>
+                            <Link href={projectPath("ava", "team")}>Ava</Link> :
+                            application React installable (PWA), avec une API
+                            Symfony et du temps réel.
+                        </li>
+                        <li>
+                            <Link href={projectPath("utopix", "team")}>
+                                Utopix
+                            </Link>{" "}
+                            : application Next.js et TypeScript, avec base de
+                            données (Prisma).
+                        </li>
+                    </ul>
+                    <p>
+                        Ludilabel, Directicimes, L’Atelier Chenoa et d’autres
+                        clients me recommandent : voir{" "}
+                        <Link href="/#avis">leurs avis</Link>, et d’autres
+                        recommandations sur{" "}
+                        <a
+                            href="https://www.malt.fr/profile/sylvainpillet1"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            mon profil Malt
+                        </a>
+                        .
                     </p>
                 </section>
 
