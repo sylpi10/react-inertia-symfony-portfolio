@@ -34,26 +34,16 @@
                 list-style-type: circle;
                 li {
                     margin-bottom: 4px;
-                    a {
-                        color: var(--text-strong);
-                        text-decoration: underline;
-                        background-color: transparent !important;
-                        padding: unset;
-                    }
                 }
             }
-
             a {
-                color: var(--button-text);
-                background-color: var(--button-bg);
-                padding: 10px 16px;
-                border-radius: 4px;
-                transition: all ease 0.4s;
-                height: 48px;
+                color: var(--text-strong);
+                text-decoration: underline;
+                background-color: transparent !important;
+                padding: unset;
+                font-weight: bold;
                 &:hover {
-                    padding: 10px 22px;
-                    background-color: var(--button-hover-bg);
-                    color: var(--button-hover-text);
+                    text-decoration: none;
                 }
             }
         }
