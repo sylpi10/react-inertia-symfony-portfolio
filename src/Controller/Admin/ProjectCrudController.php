@@ -11,6 +11,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\FormField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ImageField;
@@ -59,6 +60,11 @@ class ProjectCrudController extends AbstractCrudController
                 'Fixée à la création pour ne pas casser les liens existants.',
             );
         yield TextField::new('date', 'Année')->hideOnIndex();
+        // dates lues par Google et les IA (JSON-LD Article) ; la modification se met à jour seule
+        yield DateField::new('createdAt', 'Publiée le')
+            ->hideOnIndex()
+            ->setFormTypeOption('input', 'datetime_immutable');
+        yield DateTimeField::new('updatedAt', 'Modifiée le')->hideOnForm();
         yield TextField::new('technos', 'Technos')
             ->setHelp('Séparées par des virgules.')
             ->hideOnIndex();

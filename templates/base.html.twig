@@ -31,7 +31,13 @@
         <meta name="geo.position" content="43.6045;1.4442">
         <meta name="ICBM" content="43.6045, 1.4442">
 
-        <meta property="og:type" content="website">
+        {# seo.article : page projet, datée (PageSeo::project) #}
+        <meta property="og:type" content="{{ seo.article is defined ? 'article' : 'website' }}">
+        {% if seo.article is defined %}
+        <meta property="article:published_time" content="{{ seo.article.published }}">
+        <meta property="article:modified_time" content="{{ seo.article.modified }}">
+        <meta property="article:author" content="{{ url('home') }}">
+        {% endif %}
         <meta property="og:site_name" content="Sylvain Pillet">
         <meta property="og:locale" content="fr_FR">
         <meta property="og:title" content="{{ seo_title }}">
@@ -85,6 +91,25 @@
                 'sameAs': ['https://share.google/cjVgdToR7DqgAuS4P'],
             }|json_encode(constant('JSON_UNESCAPED_UNICODE'))|raw }}
         </script>
+
+        {# page projet : article daté, écrit par la Person ci-dessus #}
+        {% if seo.article is defined %}
+        <script type="application/ld+json">
+            {{ {
+                '@context': 'https://schema.org',
+                '@type': 'Article',
+                'headline': seo_title,
+                'description': seo_description,
+                'image': share_image,
+                'datePublished': seo.article.published,
+                'dateModified': seo.article.modified,
+                'author': {'@id': url('home') ~ '#sylvain-pillet'},
+                'publisher': {'@id': url('home') ~ '#sylvain-pillet'},
+                'mainEntityOfPage': canonical,
+                'inLanguage': 'fr-FR',
+            }|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES'))|raw }}
+        </script>
+        {% endif %}
 
         {# page FAQ : questions et réponses (FaqContent) en données structurées #}
         {% if page.props.faq is defined %}

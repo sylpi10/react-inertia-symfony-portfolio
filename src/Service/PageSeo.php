@@ -116,6 +116,11 @@ final class PageSeo
                 $audience,
             ),
             'image' => $this->shareImage($project),
+            // dates lisibles par les moteurs et les IA : og:type article + JSON-LD Article
+            'article' => [
+                'published' => $project->getCreatedAt()->format(\DATE_ATOM),
+                'modified' => $project->getUpdatedAt()->format(\DATE_ATOM),
+            ],
         ];
         // sans texte propre, la page client répète celle de l'accueil : on la rattache à celle-ci
         if (

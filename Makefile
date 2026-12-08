@@ -1,4 +1,4 @@
-.PHONY: help dev stop logs build deploy deploy-test remote backup sync
+.PHONY: help dev stop logs build deploy deploy-test remote backup sync indexnow
 
 # Variables de déploiement (non versionnées) : SERVER_USER, SERVER_HOST, APP_PATH
 ifneq (,$(wildcard .env.deploy))
@@ -50,6 +50,7 @@ help:
 	@echo "make deploy-test  build + rsync --dry-run : affiche ce qui partirait"
 	@echo "make backup       dump gzippé de la base de prod dans ~/backups/portfolio/ (serveur)"
 	@echo "make deploy       test + build + backup + rsync + composer install + cache + migrations"
+	@echo "make indexnow     signale les pages du sitemap à IndexNow (Bing, Yandex…) depuis le serveur"
 
 # dev local : les workers (Vite, SSR) sont déclarés dans .symfony.local.yaml
 dev:
@@ -96,3 +97,8 @@ remote:
 	$(SSH) '$(CONSOLE) cache:clear'
 	# redémarre l'app Node SSR (Passenger) si elle est configurée dans cPanel
 	$(SSH) 'mkdir -p ~/$(APP_PATH)/tmp && touch ~/$(APP_PATH)/tmp/restart.txt'
+
+# à lancer à la main quand des pages ont changé (pas à chaque déploiement) ;
+# lancé depuis le serveur : l'URL du fichier de clé doit être celle du domaine de prod
+indexnow:
+	$(SSH) '$(CONSOLE) app:indexnow:submit'

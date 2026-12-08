@@ -7,10 +7,10 @@
     <url><loc>{{ url('faq') }}</loc><priority>0.7</priority></url>
     <url><loc>{{ url('white_label') }}</loc><priority>0.8</priority></url>
 {% for project in projects %}
-    <url><loc>{{ url('projects_details', {slug: project.slug}) }}</loc></url>
+    <url><loc>{{ url('projects_details', {slug: project.slug}) }}</loc><lastmod>{{ project.updatedAt|date('Y-m-d') }}</lastmod></url>
     {# version « création de site » seulement si elle a son propre texte (sinon canonical vers la première) #}
     {% if project.hasClientDescription %}
-    <url><loc>{{ url('client_projects_details', {slug: project.slug}) }}</loc></url>
+    <url><loc>{{ url('client_projects_details', {slug: project.slug}) }}</loc><lastmod>{{ project.updatedAt|date('Y-m-d') }}</lastmod></url>
     {% endif %}
 {% endfor %}
 </urlset>
